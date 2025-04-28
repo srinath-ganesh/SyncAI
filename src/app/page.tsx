@@ -15,7 +15,7 @@ export default function WaitlistPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 
@@ -228,9 +228,9 @@ export default function WaitlistPage() {
                     src="/web_demo.png"
                     alt="SyncAI Dashboard Preview"
                     className="w-full h-auto object-cover"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "/api/placeholder/600/400";
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/api/placeholder/600/400";
                     }}
                   />
 
@@ -264,9 +264,9 @@ export default function WaitlistPage() {
                     src="/mobile_demo.jpeg"
                     alt="SyncAI Mobile App"
                     className="w-full h-auto object-cover"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "/api/placeholder/200/360";
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/api/placeholder/200/360";
                     }}
                   />
                 </div>
@@ -297,9 +297,14 @@ export default function WaitlistPage() {
     </div>
   );
 }
-
 // Feature Item Component
-const FeatureItem = ({ icon, text }) => (
+const FeatureItem = ({
+  icon,
+  text,
+}: {
+  icon: React.ReactNode;
+  text: string;
+}) => (
   <div className="flex items-start gap-3">
     <div className="mt-1 w-6 h-6 bg-[#6366F1]/10 rounded-full flex items-center justify-center flex-shrink-0">
       {icon}
