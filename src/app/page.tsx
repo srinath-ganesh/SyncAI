@@ -15,17 +15,34 @@ export default function WaitlistPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [, setError] = useState<null | string>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-
     // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 1500);
+    try {
+      const resp = await fetch("api/join", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
 
-    // TODO: Hook up to actual waitlist API
+      if (resp.ok) {
+        console.log("Successfully Signed up");
+        setSubmitted(true);
+      } else {
+        console.log("Failed to sign up");
+        setError("Something went wrong");
+      }
+    } catch (err) {
+      console.log(err);
+      setError("Something went wrong");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
