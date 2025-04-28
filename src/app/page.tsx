@@ -224,7 +224,7 @@ export default function WaitlistPage() {
             </div>
 
             {/* Right Column: Visual showcase */}
-            <div className="w-full lg:w-1/2 h-full flex items-center justify-center ml-20">
+            <div className="w-full lg:w-1/2 h-full flex items-center justify-center mt-10 lg:mt-0 lg:ml-20">
               <div className="relative max-w-2xl">
                 {/* Device mockups */}
                 <div className="relative bg-white rounded-2xl shadow-xl overflow-hidden border border-[#E5E7EB] w-full mx-auto">
@@ -298,7 +298,7 @@ export default function WaitlistPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-[#E5E7EB] py-3">
+      {/* <footer className="bg-white border-t border-[#E5E7EB] py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center">
@@ -310,7 +310,7 @@ export default function WaitlistPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </div>
   );
 }
