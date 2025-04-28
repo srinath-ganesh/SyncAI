@@ -109,8 +109,8 @@ export default function WaitlistPage() {
               <div className="bg-white rounded-xl shadow-lg border border-[#E5E7EB] p-6 max-w-md">
                 <h2 className="text-xl font-bold mb-2">Join the Waitlist</h2>
                 <p className="text-[#6B7280] mb-5">
-                  We're launching soon! Be among the first to experience SyncAI
-                  and get exclusive early access.
+                  We&apos;re launching soon! Be among the first to experience
+                  SyncAI and get exclusive early access.
                 </p>
 
                 {submitted ? (
@@ -119,7 +119,7 @@ export default function WaitlistPage() {
                       <CheckCircle size={28} className="text-[#6366F1]" />
                     </div>
                     <h3 className="text-lg font-semibold text-[#111827] mb-2">
-                      You're on the list!
+                      You&apos;re on the list!
                     </h3>
                   </div>
                 ) : (
