@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Ultra-Premium, Non-AI, Organic Palette */
+  --background: #FCFBF8; /* Soft Oatmeal / Cream */
+  --foreground: #27272a; /* Zinc 800 (Softer than pitch black) */
+  
+  --card: #FFFFFF;
+  --card-foreground: #27272a;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #27272a;
+  
+  --primary: #0F766E; /* Deep, grounded Jade/Teal. Very 'human' and academic. */
+  --primary-foreground: #FCFBF8;
+  
+  --secondary: #F4F4F5; /* Soft Zinc 100 */
+  --secondary-foreground: #3F3F46; /* Zinc 700 */
+  
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A; /* Zinc 500 */
+  
+  --accent: #F4F4F5;
+  --accent-foreground: #27272a;
+  
+  --destructive: #E11D48; /* Soft Rose */
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E4E4E7; /* Zinc 200 */
+  --input: #E4E4E7;
+  --ring: #A1A1AA; /* Zinc 400 */
+  
+  --radius: 0.75rem; /* Slightly softer radius than standard 0.5 */
+}
+
+.dark {
+  --background: #18181B; /* Zinc 900 */
+  --foreground: #F4F4F5;
+  --card: #18181B;
+  --card-foreground: #F4F4F5;
+  --primary: #14B8A6; /* Bright Jade for dark mode */
+  --border: #27272A;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Minimalist Component Tokens */
+.minimal-card {
+  @apply bg-white border border-slate-200 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.05)];
+}
+
+/* Shared button base functionality without using @apply on custom classes */
+.minimal-button-base {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
+}
+
+.minimal-button-primary {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
+  @apply bg-slate-900 text-white hover:bg-slate-800 px-4 py-2;
+}
+
+.minimal-button-secondary {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
+  @apply border border-slate-200 bg-white hover:bg-slate-50 px-4 py-2;
+}
+
+/* Typography Design System */
+@utility typography-header {
+  @apply text-[13px] font-bold tracking-tight text-slate-900 uppercase tracking-widest;
+}
+
+@utility typography-label {
+  @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400;
+}
+
+@utility typography-card-title {
+  @apply text-sm font-bold tracking-tight text-slate-800;
+}
+
+@utility typography-item-title {
+  @apply text-[14px] font-bold text-slate-800 tracking-tight;
+}
+
+@utility typography-focus-title {
+  @apply text-[16px] font-bold text-slate-900 tracking-tight;
+}
+
+.label-cap {
+  @apply typography-label;
+}
+
+/* Scrollbar Customization */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
