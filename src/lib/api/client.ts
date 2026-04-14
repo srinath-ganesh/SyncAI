@@ -9,7 +9,7 @@ function getBackendBaseUrl(): string {
   const base = raw.replace(/\/+$/, "");
   if (!base) {
     throw new Error(
-      "NEXT_PUBLIC_BACKEND_URL is missing. Set it in .env.local to your FastAPI base URL (e.g. http://localhost:8000)."
+      "NEXT_PUBLIC_BACKEND_URL is missing. Set it in .env.local to your FastAPI base URL (e.g. http://localhost:8000).",
     );
   }
   return base;
@@ -61,6 +61,7 @@ export async function getAuthenticatedApiClient(): Promise<AxiosInstance> {
     baseURL,
     headers: {
       Authorization: `Bearer ${accessToken}`,
+      "ngrok-skip-browser-warning": "true",
     },
   });
 
@@ -88,7 +89,7 @@ export async function getAuthenticatedApiClient(): Promise<AxiosInstance> {
         // return getAuthenticatedApiClient().then(client => client(error.config));
       }
       return Promise.reject(error);
-    }
+    },
   );
 
   return apiClientInstance;
@@ -99,7 +100,7 @@ export async function apiRequest<T>(
   method: string,
   endpoint: string,
   data?: any,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<T> {
   const client = await getAuthenticatedApiClient();
 
