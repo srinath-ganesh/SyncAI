@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { FaGoogle, FaMicrosoft } from "react-icons/fa";
 import { Logo } from "@/components/brand/Logo";
@@ -9,7 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 
-const SignIn = () => {
+const SignInContent = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -202,5 +202,11 @@ const SignIn = () => {
     </div>
   );
 };
+
+const SignIn = () => (
+  <Suspense>
+    <SignInContent />
+  </Suspense>
+);
 
 export default SignIn;

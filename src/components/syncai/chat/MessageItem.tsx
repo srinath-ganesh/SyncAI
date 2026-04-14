@@ -77,7 +77,7 @@ const MessageItem: React.FC<MessageItemProps> = ({ message, onInView }) => {
                   url: "_blank",
                 },
                 rel: "noopener noreferrer",
-                className: null, // we'll add classes in the parser
+                className: undefined,
               });
               // Sanitize after linkifying
               const clean = DOMPurify.sanitize(linkified, {

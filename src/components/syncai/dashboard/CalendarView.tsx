@@ -3,10 +3,12 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import type { EventClickArg, EventContentArg, EventApi, EventInput } from "@fullcalendar/core";
 import "./calendar-theme.css";
 
-// Icons for event types (placeholder SVGs, replace with your icons)
-const eventTypeIcons = {
+type EventType = "assignment_deadline" | "exam" | "class" | "study_session" | "personal";
+
+const eventTypeIcons: Record<EventType, string> = {
   assignment_deadline: "📄",
   exam: "📝",
   class: "🏫",
@@ -14,7 +16,7 @@ const eventTypeIcons = {
   personal: "⭐",
 };
 
-const getColorForEventType = (type) => {
+const getColorForEventType = (type: string): string => {
   switch (type) {
     case "assignment_deadline":
       return "#4F8CFF";
@@ -31,27 +33,25 @@ const getColorForEventType = (type) => {
   }
 };
 
-const CalendarView = ({ events }) => {
-  const [selectedEvent, setSelectedEvent] = useState(null);
+const CalendarView = ({ events }: { events: EventInput[] }) => {
+  const [selectedEvent, setSelectedEvent] = useState<EventApi | null>(null);
 
-  const handleEventClick = (info) => {
+  const handleEventClick = (info: EventClickArg) => {
     setSelectedEvent(info.event);
   };
 
-  const handleDateClick = (info) => {
+  const handleDateClick = () => {
     // Optionally open a modal for new event creation
-    // setShowAddModal(true);
   };
 
-  // Custom event rendering
-  const renderEventContent = (eventInfo) => {
-    const type = eventInfo.event.extendedProps.eventType;
+  const renderEventContent = (eventInfo: EventContentArg) => {
+    const type = eventInfo.event.extendedProps.eventType as string;
     return (
       <div
         className="fc-syncai-event"
         style={{ background: getColorForEventType(type) }}
       >
-        <span className="event-icon">{eventTypeIcons[type] || ""}</span>
+        <span className="event-icon">{eventTypeIcons[type as EventType] || ""}</span>
         <span className="event-title">{eventInfo.event.title}</span>
       </div>
     );
@@ -83,7 +83,7 @@ const CalendarView = ({ events }) => {
           <div className="syncai-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <span className="modal-icon">
-                {eventTypeIcons[selectedEvent.extendedProps.eventType]}
+                {eventTypeIcons[selectedEvent.extendedProps.eventType as EventType]}
               </span>
               <h2>{selectedEvent.title}</h2>
             </div>

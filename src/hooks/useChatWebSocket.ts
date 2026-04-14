@@ -86,7 +86,7 @@ export const useChatWebSocket = (): WebSocketHookReturn => {
               // Handle different message types
               if (data.type === "chat_history" && isActive) {
                 // Process message history
-                const historyMessages = data.messages.map(
+                const historyMessages: Message[] = data.messages.map(
                   (msg: {
                     id: string;
                     content: any;
@@ -248,7 +248,7 @@ export const useChatWebSocket = (): WebSocketHookReturn => {
               loadingMoreRef.current = false;
 
               if (data.type === "older_messages" && isActive) {
-                const olderMessages = data.messages.map(
+                const olderMessages: Message[] = data.messages.map(
                   (msg: {
                     id: string;
                     content: any;

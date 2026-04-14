@@ -1,5 +1,16 @@
-// Assignment Progress Tracking Component
-const AssignmentProgressCard = ({ assignment }) => {
+interface ChecklistItem {
+  completed: boolean;
+  label: string;
+}
+
+interface Assignment {
+  title: string;
+  status: string;
+  dueDate: string;
+  checklist?: ChecklistItem[];
+}
+
+const AssignmentProgressCard = ({ assignment }: { assignment: Assignment }) => {
   // Calculated based on user interactions
   const calculateAssignmentProgress = () => {
     // If the assignment has explicit completion steps
